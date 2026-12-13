@@ -1,0 +1,20 @@
+{
+  "name": "Smart Quiz App",
+  "short_name": "Smart Quiz",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#2563EB",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "icon_912.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon_912.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
