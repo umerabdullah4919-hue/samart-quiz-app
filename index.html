@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سمارٹ کوئز ایپ — 105 مشکل سوالات</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: #eef2ff;
+      color: #4f46e5;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .subject-badge {
+      background: #ecfeff;
+      color: #0e7490;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    p {
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .subject-btn {
+      padding: 13px 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      background: #f9fafb;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subject-btn:hover {
+      border-color: #4f46e5;
+      background: #eef2ff;
+      color: #3730a3;
+      transform: translateY(-1px);
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 13px 15px;
+      font-size: 15px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      background: #f9fafb;
+      color: #111827;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #4f46e5;
+      background: #eef2ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #1f2937;
+      font-size: 14px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .primary-btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #4f46e5;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: #4338ca;
+    }
+
+    .secondary-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #4f46e5;
+      background: #eef2ff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: #e0e7ff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #eef2ff;
+      color: #4f46e5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 16px auto;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    @media (max-width: 460px) {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Subject Selection Screen -->
+    <div id="start-screen" class="center">
+      <h1>🧠 سمارٹ کوئز ایپ</h1>
+      <p>105 مشکل سوالات — اپنا سبجیکٹ خود چنیں اور اپنی تیاری چیک کریں۔</p>
+
+      <div class="subject-grid">
+        <button class="subject-btn" onclick="startQuiz('English')">📘 English (15)</button>
+        <button class="subject-btn" onclick="startQuiz('Chemistry')">🧪 Chemistry (15)</button>
+        <button class="subject-btn" onclick="startQuiz('Biology')">🧬 Biology (15)</button>
+        <button class="subject-btn" onclick="startQuiz('Physics')">⚛️ Physics (15)</button>
+        <button class="subject-btn" onclick="startQuiz('Urdu')">✍️ Urdu (15)</button>
+        <button class="subject-btn" onclick="startQuiz('Islamic Studies')">🌙 Islamic Studies (15)</button>
+        <button class="subject-btn" onclick="startQuiz('Social Studies')">🌍 Social Studies (15)</button>
+        <button class="subject-btn" onclick="startQuiz('All')">🔥 All Subjects (105)</button>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="header">
+        <span class="subject-badge" id="subject-label">سبجیکٹ</span>
+        <span class="badge" id="question-counter">سوال 1 / 15</span>
+        <span class="badge" id="score-display">سکور: 0</span>
+      </div>
+
+      <div class="question-text" id="question-text">سوال یہاں نظر آئے گا</div>
+      <div class="options-list" id="options-list"></div>
+      <div class="explanation" id="explanation-box"></div>
+
+      <button class="primary-btn hidden" id="next-btn" onclick="nextQuestion()">اگلا سوال</button>
+      <button class="secondary-btn" onclick="goHome()">سبجیکٹ تبدیل کریں</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="center hidden">
+      <h2>🎉 کوئز مکمل ہو گیا!</h2>
+      <div class="score-circle" id="final-score">0 / 15</div>
+      <p id="result-message"></p>
+      <button class="primary-btn" onclick="replayCurrentSubject()">دوبارہ کھیلیں</button>
+      <button class="secondary-btn" onclick="goHome()">کوئی اور سبجیکٹ چنیں</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // ================= ENGLISH (15 Hard Questions) =================
+      {
+        subject: "English",
+        question: "1. Identify the sentence with correct subjunctive mood:",
+        options: [
+          "If I was the principal, I would change the rule.",
+          "If I were the principal, I would change the rule.",
+          "If I am the principal, I will changed the rule.",
+          "If I be the principal, I would change the rule."
+        ],
+        answer: 1,
+        explanation: "Hypothetical/contrary-to-fact conditions use 'were' for all singular and plural subjects in formal English."
+      },
+      {
+        subject: "English",
+        question: "2. Which word is closest in meaning to 'ephemeral'?",
+        options: ["Perpetual", "Transient", "Substantial", "Invincible"],
+        answer: 1,
+        explanation: "'Ephemeral' means lasting for a very short time; 'transient' is its closest synonym."
+      },
+      {
+        subject: "English",
+        question: "3. Choose the correct preposition: 'She is proficient ___ analytical reasoning.'",
+        options: ["at", "on", "with", "into"],
+        answer: 0,
+        explanation: "Standard collocation is 'proficient at' (or 'in') a skill or subject."
+      },
+      {
+        subject: "English",
+        question: "4. What is the function of the word 'fast' in: 'They observed a strict fast during the week'?",
+        options: ["Verb", "Adverb", "Noun", "Adjective"],
+        answer: 2,
+        explanation: "Here 'fast' names a period of abstaining from food, functioning as a noun."
+      },
+      {
+        subject: "English",
+        question: "5. Convert to passive voice: 'Who wrote this manuscript?'",
+        options: [
+          "By whom was this manuscript written?",
+          "Who was this manuscript write by?",
+          "Whom was this manuscript written by?",
+          "By who this manuscript was written?"
+        ],
+        answer: 0,
+        explanation: "In formal passive questions starting with 'Who', 'By whom was + object + past participle' is used."
+      },
+      {
+        subject: "English",
+        question: "6. 'Hardly had he arrived ___ the meeting began.' Fill the blank:",
+        options: ["than", "when", "then", "while"],
+        answer: 1,
+        explanation: "Correlative pair is 'Hardly ... when' (whereas 'No sooner ... than')."
+      },
+      {
+        subject: "English",
+        question: "7. Which figure of speech is used in 'The classroom was a zoo'?",
+        options: ["Simile", "Metaphor", "Oxymoron", "Alliteration"],
+        answer: 1,
+        explanation: "It directly equates two unlike things without 'like' or 'as'—a metaphor."
+      },
+      {
+        subject: "English",
+        question: "8. Choose the grammatically sound sentence:",
+        options: [
+          "Neither the teacher nor the students was ready.",
+          "Neither the teacher nor the students were ready.",
+          "Neither the teacher nor the students is ready.",
+          "Neither the teacher nor the students has been ready."
+        ],
+        answer: 1,
+        explanation: "With 'neither...nor', the verb agrees with the nearer subject ('students' -> plural 'were')."
+      },
+      {
+        subject: "English",
+        question: "9. 'Ostracize' is most nearly opposite in meaning to:",
+        options: ["Exclude", "Embrace", "Banish", "Censure"],
+        answer: 1,
+        explanation: "'Ostracize' means to exclude from a group; 'embrace' (welcome/accept) is the antonym."
+      },
+      {
+        subject: "English",
+        question: "10. Identify the dangling modifier:",
+        options: [
+          "Walking down the street, the trees looked tall.",
+          "Walking down the street, she noticed tall trees.",
+          "As she walked down the street, the trees looked tall.",
+          "The tall trees lined the quiet street."
+        ],
+        answer: 0,
+        explanation: "'Walking down the street' modifies 'the trees', making the sentence logically flawed."
+      },
+      {
+        subject: "English",
+        question: "11. What does the idiom 'bite the bullet' mean?",
+        options: [
+          "Avoid a difficult decision",
+          "Face a painful or difficult situation bravely",
+          "Argue aggressively",
+          "Act impulsively without thinking"
+        ],
+        answer: 1,
+        explanation: "It means enduring an unavoidable hardship or unpleasant task with courage."
+      },
+      {
+        subject: "English",
+        question: "12. Choose the correct word: 'The policy had an immediate ___ on exports.'",
+        options: ["affect", "effect", "effection", "affective"],
+        answer: 1,
+        explanation: "After 'an immediate', a noun is needed: 'effect' means result/impact."
+      },
+      {
+        subject: "English",
+        question: "13. Which sentence uses a restrictive clause?",
+        options: [
+          "My brother, who lives in Lahore, is a doctor.",
+          "Books that inspire critical thinking stay relevant.",
+          "Mount Everest, which is in Asia, is the highest peak.",
+          "The Nile, which flows north, is famous."
+        ],
+        answer: 1,
+        explanation: "'that inspire critical thinking' defines which books are meant and takes no commas."
+      },
+      {
+        subject: "English",
+        question: "14. 'Ubiquitous' best describes something that is:",
+        options: ["Rare and precious", "Present everywhere at once", "Secret and hidden", "Outdated and obsolete"],
+        answer: 1,
+        explanation: "'Ubiquitous' means omnipresent or found everywhere."
+      },
+      {
+        subject: "English",
+        question: "15. Select the right verb form: 'By next June, they ___ the project.'",
+        options: ["will complete", "will have completed", "are completing", "had completed"],
+        answer: 1,
+        explanation: "'By next June' points to an action finished before a future deadline—future perfect ('will have completed')."
+      },
+
+      // ================= CHEMISTRY (15 Hard Questions) =================
+      {
+        subject: "Chemistry",
+        question: "1. Which of the following has the highest first ionization energy?",
+        options: ["Oxygen (O)", "Fluorine (F)", "Nitrogen (N)", "Carbon (C)"],
+        answer: 1,
+        explanation: "Across period 2, effective nuclear charge increases; Fluorine (Z=9) holds its valence electrons most tightly."
+      },
+      {
+        subject: "Chemistry",
+        question: "2. Why does ice float on liquid water?",
+        options: [
+          "Ice has stronger covalent bonds than liquid water",
+          "Hydrogen bonding forms an open lattice with lower density",
+          "Water molecules shrink when frozen",
+          "Dissolved air makes ice lighter"
+        ],
+        answer: 1,
+        explanation: "In solid ice, directional hydrogen bonds hold molecules farther apart, decreasing density below ~4°C."
+      },
+      {
+        subject: "Chemistry",
+        question: "3. What is the hybridization of the central carbon atom in CO2?",
+        options: ["sp3", "sp2", "sp", "dsp2"],
+        answer: 2,
+        explanation: "Carbon in CO2 has two double bonds (two regions of electron density) and a linear geometry—sp hybridized."
+      },
+      {
+        subject: "Chemistry",
+        question: "4. Which factor does NOT change the equilibrium constant Kc of a reversible reaction?",
+        options: ["Temperature", "Nature of reactants/products", "Concentration of reactants", "Stoichiometry of balanced equation"],
+        answer: 2,
+        explanation: "Kc depends only on temperature and how the balanced equation is written, not initial concentrations."
+      },
+      {
+        subject: "Chemistry",
+        question: "5. In a galvanic (voltaic) cell, oxidation always occurs at the:",
+        options: ["Cathode (positive)", "Anode (negative)", "Salt bridge", "Electrolyte bulk"],
+        answer: 1,
+        explanation: "AnOx / RedCat: Oxidation takes place at the anode, which is negatively charged in a galvanic cell."
+      },
+      {
+        subject: "Chemistry",
+        question: "6. Which molecule is non-polar despite having polar covalent bonds?",
+        options: ["NH3", "SO2", "CCl4", "H2O"],
+        answer: 2,
+        explanation: "CCl4 has a symmetrical tetrahedral shape so individual bond dipoles cancel out completely."
+      },
+      {
+        subject: "Chemistry",
+        question: "7. A catalyst increases the rate of a chemical reaction primarily by:",
+        options: [
+          "Increasing ΔH of the reaction",
+          "Lowering the activation energy pathway",
+          "Shifting equilibrium toward products",
+          "Increasing average kinetic energy of molecules"
+        ],
+        answer: 1,
+        explanation: "A catalyst provides an alternative pathway with lower activation energy without altering ΔH or equilibrium position."
+      },
+      {
+        subject: "Chemistry",
+        question: "8. What is the pH of a 0.001 M HCl aqueous solution at 25°C (assuming complete dissociation)?",
+        options: ["1", "2", "3", "11"],
+        answer: 2,
+        explanation: "[H+] = 10^-3 M, and pH = -log10(10^-3) = 3."
+      },
+      {
+        subject: "Chemistry",
+        question: "9. Which process is endothermic?",
+        options: [
+          "Condensation of steam",
+          "Freezing of water",
+          "Thermal decomposition of CaCO3",
+          "Neutralization of strong acid and strong base"
+        ],
+        answer: 2,
+        explanation: "Breaking calcium carbonate into CaO and CO2 requires heat input (endothermic)."
+      },
+      {
+        subject: "Chemistry",
+        question: "10. Isotopes of the same element have the same number of protons but differ in:",
+        options: ["Electrons", "Neutrons", "Atomic number", "Chemical family"],
+        answer: 1,
+        explanation: "Isotopes share atomic number (protons) and have different neutron counts, giving different mass numbers."
+      },
+      {
+        subject: "Chemistry",
+        question: "11. According to Le Chatelier's principle, increasing pressure on N2(g) + 3H2(g) ⇌ 2NH3(g) shifts equilibrium:",
+        options: ["To the left (reactants)", "To the right (products)", "No shift occurs", "Stops the reaction"],
+        answer: 1,
+        explanation: "There are 4 moles of gas on the left and 2 moles on the right; higher pressure favors fewer gas moles."
+      },
+      {
+        subject: "Chemistry",
+        question: "12. Which bond type involves sharing of electron pairs between atoms?",
+        options: ["Ionic bond", "Covalent bond", "Metallic bond", "Van der Waals force"],
+        answer: 1,
+        explanation: "Covalent bonding is formed by the sharing of one or more pairs of electrons between atoms."
+      },
+      {
+        subject: "Chemistry",
+        question: "13. An oxidizing agent itself undergoes:",
+        options: ["Oxidation", "Reduction", "Sublimation", "Hydrolysis"],
+        answer: 1,
+        explanation: "An oxidizing agent accepts electrons from another species, so its own oxidation state decreases (reduction)."
+      },
+      {
+        subject: "Chemistry",
+        question: "14. Which gas law relates volume and temperature at constant pressure and moles?",
+        options: ["Boyle's law", "Charles's law", "Dalton's law", "Graham's law"],
+        answer: 1,
+        explanation: "Charles's law states that volume is directly proportional to Kelvin temperature at constant pressure."
+      },
+      {
+        subject: "Chemistry",
+        question: "15. What is the oxidation state of manganese (Mn) in KMnO4?",
+        options: ["+4", "+6", "+7", "+2"],
+        answer: 2,
+        explanation: "K (+1) + Mn (x) + 4×O (-2) = 0 => 1 + x - 8 = 0 => x = +7."
+      },
+
+      // ================= BIOLOGY (15 Hard Questions) =================
+      {
+        subject: "Biology",
+        question: "1. Which organelle is primarily responsible for post-translational modification and sorting of proteins?",
+        options: ["Ribosome", "Golgi apparatus", "Lysosome", "Peroxisome"],
+        answer: 1,
+        explanation: "The Golgi apparatus modifies, packages, and directs proteins/lipids to their destinations."
+      },
+      {
+        subject: "Biology",
+        question: "2. During which phase of meiosis does crossing over (homologous recombination) occur?",
+        options: ["Prophase I", "Metaphase I", "Anaphase II", "Telophase I"],
+        answer: 0,
+        explanation: "Homologous chromosomes synapse and exchange segments during Prophase I (pachytene stage)."
+      },
+      {
+        subject: "Biology",
+        question: "3. Which enzyme synthesizes RNA primers during DNA replication?",
+        options: ["DNA Polymerase III", "Helicase", "Primase", "Ligase"],
+        answer: 2,
+        explanation: "Primase synthesizes short RNA primers so DNA polymerase can add nucleotides to a free 3'-OH group."
+      },
+      {
+        subject: "Biology",
+        question: "4. In human blood circulation, which vessel carries oxygenated blood from the lungs to the heart?",
+        options: ["Pulmonary artery", "Pulmonary vein", "Superior vena cava", "Aorta"],
+        answer: 1,
+        explanation: "Pulmonary veins return oxygen-rich blood from the lungs into the left atrium."
+      },
+      {
+        subject: "Biology",
+        question: "5. A person with blood group AB+ has:",
+        options: [
+          "Anti-A and Anti-B antibodies in plasma",
+          "Neither A nor B antigens on RBCs",
+          "Both A and B antigens on RBCs and no ABO antibodies",
+          "Only Rh antigen on RBCs"
+        ],
+        answer: 2,
+        explanation: "AB+ individuals express A, B, and Rh antigens on red blood cells and lack anti-A/anti-B plasma antibodies."
+      },
+      {
+        subject: "Biology",
+        question: "6. Where does the Calvin cycle (light-independent reactions) take place in chloroplasts?",
+        options: ["Thylakoid lumen", "Stroma", "Outer membrane", "Intermembrane space"],
+        answer: 1,
+        explanation: "Carbon fixation and the Calvin cycle occur in the fluid stroma of the chloroplast."
+      },
+      {
+        subject: "Biology",
+        question: "7. Which vascular tissue transports water and dissolved minerals upward in plants?",
+        options: ["Phloem", "Xylem", "Cambium", "Epidermis"],
+        answer: 1,
+        explanation: "Xylem conducts water and minerals from roots to shoots primarily via transpiration pull."
+      },
+      {
+        subject: "Biology",
+        question: "8. Codons are sequences of three nucleotides found on:",
+        options: ["tRNA anticodon loop", "mRNA", "rRNA only", "DNA template only"],
+        answer: 1,
+        explanation: "Codons are triplets on messenger RNA (mRNA) read during translation."
+      },
+      {
+        subject: "Biology",
+        question: "9. Which part of the human brain coordinates voluntary balance and fine motor control?",
+        options: ["Medulla oblongata", "Cerebellum", "Hypothalamus", "Corpus callosum"],
+        answer: 1,
+        explanation: "The cerebellum fine-tunes posture, balance, and coordinated movement."
+      },
+      {
+        subject: "Biology",
+        question: "10. A mutation that changes a codon to a stop codon is called a:",
+        options: ["Missense mutation", "Nonsense mutation", "Silent mutation", "Frameshift insertion"],
+        answer: 1,
+        explanation: "A nonsense mutation introduces a premature stop codon, truncating the polypeptide chain."
+      },
+      {
+        subject: "Biology",
+        question: "11. Which structure filters blood in the nephron of the kidney?",
+        options: ["Loop of Henle", "Glomerulus (inside Bowman's capsule)", "Collecting duct", "Ureter"],
+        answer: 1,
+        explanation: "High pressure in the glomerular capillaries forces water and small solutes into Bowman's capsule."
+      },
+      {
+        subject: "Biology",
+        question: "12. ATP synthesis coupled with electron transport across the inner mitochondrial membrane is called:",
+        options: ["Substrate-level phosphorylation", "Oxidative phosphorylation", "Glycolysis", "Fermentation"],
+        answer: 1,
+        explanation: "Oxidative phosphorylation uses energy from the electron transport chain and proton gradient to make ATP."
+      },
+      {
+        subject: "Biology",
+        question: "13. Which hormone lowers blood glucose levels by promoting cellular uptake?",
+        options: ["Glucagon", "Insulin", "Adrenaline", "Cortisol"],
+        answer: 1,
+        explanation: "Insulin (secreted by pancreatic beta cells) lowers blood glucose by facilitating uptake and glycogenesis."
+      },
+      {
+        subject: "Biology",
+        question: "14. Symbiosis where one organism benefits and the other is neither harmed nor helped is:",
+        options: ["Mutualism", "Parasitism", "Commensalism", "Predation"],
+        answer: 2,
+        explanation: "Commensalism is a (+ / 0) ecological relationship."
+      },
+      {
+        subject: "Biology",
+        question: "15. Which antibody class is most abundant in human serum and crosses the placenta?",
+        options: ["IgA", "IgE", "IgG", "IgM"],
+        answer: 2,
+        explanation: "IgG is the predominant serum immunoglobulin and provides passive immunity across the placenta."
+      },
+
+      // ================= PHYSICS (15 Hard Questions) =================
+      {
+        subject: "Physics",
+        question: "1. If the net force on a moving object is zero, its motion must be:",
+        options: [
+          "At rest or moving with constant velocity",
+          "Accelerating uniformly",
+          "Moving in a circle at constant speed",
+          "Decelerating gradually"
+        ],
+        answer: 0,
+        explanation: "By Newton's first law, zero net force means zero acceleration—either stationary or constant velocity."
+      },
+      {
+        subject: "Physics",
+        question: "2. What happens to the kinetic energy of a particle if its speed is tripled (mass constant)?",
+        options: ["Tripled", "Increases 6 times", "Increases 9 times", "Remains unchanged"],
+        answer: 2,
+        explanation: "KE = (1/2)mv^2; tripling v gives 3^2 = 9 times the kinetic energy."
+      },
+      {
+        subject: "Physics",
+        question: "3. Which wave phenomenon proves that light has a transverse nature?",
+        options: ["Diffraction", "Refraction", "Polarization", "Interference"],
+        answer: 2,
+        explanation: "Polarization restricts vibrations to a single plane, which occurs for transverse waves (like light) but not longitudinal sound waves."
+      },
+      {
+        subject: "Physics",
+        question: "4. If the length of a uniform wire is doubled and its cross-sectional area is halved, its resistance becomes:",
+        options: ["2 times", "4 times", "Half", "Unchanged"],
+        answer: 1,
+        explanation: "R = ρL/A; doubling L and halving A multiplies resistance by 2 / (1/2) = 4."
+      },
+      {
+        subject: "Physics",
+        question: "5. A magnetic field exerts NO magnetic force on a moving charged particle when:",
+        options: [
+          "Speed is high",
+          "Velocity is parallel or anti-parallel to the magnetic field",
+          "Charge is negative",
+          "Magnetic field is uniform"
+        ],
+        answer: 1,
+        explanation: "F = qvB sinθ; when θ = 0° or 180°, sinθ = 0, so magnetic force is zero."
+      },
+      {
+        subject: "Physics",
+        question: "6. In uniform circular motion, which quantity remains constant in magnitude AND direction?",
+        options: ["Velocity", "Acceleration", "Speed", "Centripetal force"],
+        answer: 2,
+        explanation: "Speed is scalar and stays constant, whereas velocity, acceleration, and force continuously change direction."
+      },
+      {
+        subject: "Physics",
+        question: "7. Which device converts alternating current (AC) voltage from one level to another via mutual induction?",
+        options: ["Rectifier", "Transformer", "Galvanometer", "Capacitor"],
+        answer: 1,
+        explanation: "A transformer steps up or steps down AC voltage using magnetically coupled primary and secondary coils."
+      },
+      {
+        subject: "Physics",
+        question: "8. The SI unit of electrical capacitance is:",
+        options: ["Henry", "Farad", "Ohm", "Weber"],
+        answer: 1,
+        explanation: "Capacitance C = Q/V is measured in farads (F)."
+      },
+      {
+        subject: "Physics",
+        question: "9. Total internal reflection occurs when light travels from:",
+        options: [
+          "Air into glass at any angle",
+          "Optically denser to rarer medium above the critical angle",
+          "Optically rarer to denser medium above the critical angle",
+          "Vacuum into water at 0°"
+        ],
+        answer: 1,
+        explanation: "It requires moving from higher refractive index to lower refractive index with incidence angle > critical angle."
+      },
+      {
+        subject: "Physics",
+        question: "10. According to Lenz's law, induced current opposes:",
+        options: [
+          "The magnetic field itself",
+          "The change in magnetic flux that produces it",
+          "The electrical resistance of the wire",
+          "The motion of all nearby charges"
+        ],
+        answer: 1,
+        explanation: "Lenz's law reflects conservation of energy: induced emf opposes the change in magnetic flux."
+      },
+      {
+        subject: "Physics",
+        question: "11. Two resistors of 6 Ω and 3 Ω are connected in parallel. Their equivalent resistance is:",
+        options: ["9 Ω", "4.5 Ω", "2 Ω", "0.5 Ω"],
+        answer: 2,
+        explanation: "1/Req = 1/6 + 1/3 = 1/2 => Req = 2 Ω."
+      },
+      {
+        subject: "Physics",
+        question: "12. Which electromagnetic wave has the shortest wavelength?",
+        options: ["Infrared", "Ultraviolet", "X-rays", "Gamma rays"],
+        answer: 3,
+        explanation: "Gamma rays have the highest frequency and shortest wavelength in the electromagnetic spectrum."
+      },
+      {
+        subject: "Physics",
+        question: "13. Work done in moving a test charge between two points on the same equipotential surface is:",
+        options: ["Positive", "Negative", "Zero", "Equal to qV"],
+        answer: 2,
+        explanation: "Potential difference ΔV = 0 along an equipotential surface, so W = qΔV = 0."
+      },
+      {
+        subject: "Physics",
+        question: "14. In simple harmonic motion (SHM), acceleration is directly proportional to displacement and directed:",
+        options: [
+          "Away from mean position",
+          "Toward mean position",
+          "Perpendicular to displacement",
+          "Constant at all positions"
+        ],
+        answer: 1,
+        explanation: "Restoring acceleration in SHM is a = -ω^2x, always pointing back toward equilibrium."
+      },
+      {
+        subject: "Physics",
+        question: "15. Which phenomenon explains why the sky appears blue during a clear day?",
+        options: [
+          "Dispersion by large raindrops",
+          "Rayleigh scattering of shorter blue wavelengths",
+          "Total internal reflection in the atmosphere",
+          "Diffraction around clouds"
+        ],
+        answer: 1,
+        explanation: "Shorter wavelengths (blue) scatter much more strongly than longer wavelengths (red) off air molecules."
+      },
+
+      // ================= URDU (15 Hard Questions) =================
+      {
+        subject: "Urdu",
+        question: "1. 'جو محنت کرے گا وہ کامیاب ہوگا' — اس جملے میں 'جو ... وہ' کس کی مثال ہے؟",
+        options: ["حرفِ عطف", "اسمِ موصول", "حرفِ ندا", "اسمِ تصغیر"],
+        answer: 1,
+        explanation: "'جو' اسمِ موصول ہے جو آگے آنے والے جملے (صلہ) سے مل کر معنی مکمل کرتا ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "2. 'باغچہ' اور 'کتابچہ' کس اسم کی قسم سے ہیں؟",
+        options: ["اسمِ مکبر", "اسمِ تصغیر", "اسمِ آلہ", "اسمِ ظرف"],
+        answer: 1,
+        explanation: "اسمِ تصغیر وہ اسم ہے جو کسی چیز کی چھوٹی حالت یا حقارت/محبت کے لیے بولا جائے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "3. 'قلمدان' اور 'ترازو' قواعد کی رو سے کیا ہیں؟",
+        options: ["اسمِ ظرف", "اسمِ آلہ", "اسمِ صوت", "حاصلِ مصدر"],
+        answer: 1,
+        explanation: "اسمِ آلہ وہ اسم ہے جو کسی کام کرنے کے اوزار یا ہتھیار کے لیے استعمال ہو۔"
+      },
+      {
+        subject: "Urdu",
+        question: "4. 'چمچم' اور 'کڑک' کس قسم کے الفاظ میں آتے ہیں؟",
+        options: ["اسمِ صوت", "اسمِ نکرہ", "اسمِ ضمیر", "حرفِ جار"],
+        answer: 0,
+        explanation: "اسمِ صوت کسی جاندار یا بے جان چیز کی آواز کو ظاہر کرنے والا لفظ ہوتا ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "5. محاورہ 'آنکھوں کا تارا ہونا' کا درست مفہوم کیا ہے؟",
+        options: ["بہت دور ہونا", "نہایت پیارا یا عزیز ہونا", "نظر نہ آنا", "غصے میں دیکھنا"],
+        answer: 1,
+        explanation: "'آنکھوں کا تارا ہونا' کا مطلب بے حد محبوب یا عزیز ہونا ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "6. 'شب و روز' میں 'و' کس حیثیت سے آیا ہے؟",
+        options: ["حرفِ جار", "حرفِ عطف", "حرفِ شرط", "حرفِ استدراک"],
+        answer: 1,
+        explanation: "یہاں 'و' (واؤِ عطف) دو الفاظ کو جوڑنے کے لیے آیا ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "7. 'وہ آیا لیکن جلدی چلا گیا' — اس میں 'لیکن' کون سا حرف ہے؟",
+        options: ["حرفِ استدراک", "حرفِ تعلیل", "حرفِ بیان", "حرفِ ندا"],
+        answer: 0,
+        explanation: "'لیکن'، 'مگر' اور 'پر' حرفِ استدراک کہلاتے ہیں جو پہلی بات میں کسی طرح کی روک یا فرق ظاہر کرتے ہیں۔"
+      },
+      {
+        subject: "Urdu",
+        question: "8. 'اسلم نے خط لکھا' — اس جملے میں 'خط' کیا ہے؟",
+        options: ["فاعل", "مفعول", "فعل", "متعلقِ فعل"],
+        answer: 1,
+        explanation: "کام کرنے والا (اسلم) فاعل ہے، کام (لکھنا) فعل ہے، اور جس پر کام واقع ہو (خط) وہ مفعول ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "9. 'گھر' اور 'میدان' کس اسم کی مثال ہیں؟",
+        options: ["اسمِ ظرفِ مکاں", "اسمِ ظرفِ زماں", "اسمِ صوت", "اسمِ آلہ"],
+        answer: 0,
+        explanation: "وہ اسمِ ظرف جو جگہ کو ظاہر کرے، اسمِ ظرفِ مکاں کہلاتا ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "10. 'صبح' اور 'شام' قواعد کے مطابق کس زمرے میں آتے ہیں؟",
+        options: ["اسمِ ظرفِ زماں", "اسمِ ظرفِ مکاں", "اسمِ آلہ", "اسمِ صفت"],
+        answer: 0,
+        explanation: "وقت یا زمانے کو ظاہر کرنے والا اسم اسمِ ظرفِ زماں ہوتا ہے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "11. 'سچائی' اور 'بڑائی' کس طرح کے الفاظ ہیں؟",
+        options: ["حاصلِ مصدر / اسمِ کیفیت", "اسمِ آلہ", "حرفِ عطف", "اسمِ اشارہ"],
+        answer: 0,
+        explanation: "یہ الفاظ کیفیت یا حالت/حاصلِ مصدر کو ظاہر کرتے ہیں۔"
+      },
+      {
+        subject: "Urdu",
+        question: "12. 'یہ کتاب میری ہے' — میں 'یہ' کون سی قسم ہے؟",
+        options: ["اسمِ اشارہ", "حرفِ ندا", "اسمِ استفہام", "فعلِ ماضی"],
+        answer: 0,
+        explanation: "'یہ' اور 'وہ' کسی چیز کی طرف اشارہ کرنے کے لیے آتے ہیں، اس لیے اسمِ اشارہ ہیں۔"
+      },
+      {
+        subject: "Urdu",
+        question: "13. ضرب المثل 'ناچ نہ جانے آنگن ٹیڑھا' کس موقع پر بولی جاتی ہے؟",
+        options: [
+          "جب کوئی اپنی خامی چھپانے کے لیے دوسروں یا حالات پر الزام ڈالے",
+          "جب کوئی بہت اچھا ناچتا ہو",
+          "جب کام وقت پر مکمل ہو جائے",
+          "جب سفر طویل ہو"
+        ],
+        answer: 0,
+        explanation: "یہ کہاوت اس شخص کے لیے بولی جاتی ہے جو خود کام نہ جانتا ہو اور بہانے بنائے۔"
+      },
+      {
+        subject: "Urdu",
+        question: "14. 'ناامید' میں 'نا' کیا ہے؟",
+        options: ["لاحقہ", "سابقہ", "مفعول", "فعل"],
+        answer: 1,
+        explanation: "جو حرف یا لفظ کسی بامعنی لفظ کے شروع میں لگ کر نیا معنی دے، اسے سابقہ کہتے ہیں۔"
+      },
+      {
+        subject: "Urdu",
+        question: "15. 'قلم کار' میں 'کار' کیا ہے؟",
+        options: ["سابقہ", "لاحقہ", "حرفِ جار", "ضمیر"],
+        answer: 1,
+        explanation: "جو لفظ کسی لفظ کے آخر میں جڑ کر نیا مفہوم پیدا کرے، وہ لاحقہ کہلاتا ہے۔"
+      },
+
+      // ================= ISLAMIC STUDIES (15 Hard Questions) =================
+      {
+        subject: "Islamic Studies",
+        question: "1. صلحِ حدیبیہ کس ہجری میں واقع ہوئی؟",
+        options: ["2 ہجری", "4 ہجری", "6 ہجری", "8 ہجری"],
+        answer: 2,
+        explanation: "صلحِ حدیبیہ ذوالقعدہ 6 ہجری میں ہوئی اور قرآنِ مجید میں اسے 'فتحِ مبین' قرار دیا گیا۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "2. غزوۂ بدر میں مسلمانوں کی تعداد کتنی تھی؟",
+        options: ["313", "1,000", "700", "1,400"],
+        answer: 0,
+        explanation: "رمضان 2 ہجری میں غزوۂ بدر کے موقع پر صحابہ کرام رضوان اللہ علیہم اجمعین کی تعداد 313 تھی۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "3. قرآنِ مجید کی کس سورت میں بسم اللہ الرحمن الرحیم دو بار آئی ہے؟",
+        options: ["سورۃ البقرۃ", "سورۃ النمل", "سورۃ التوبہ", "سورۃ یٰسین"],
+        answer: 1,
+        explanation: "سورۃ النمل میں ابتدا کے علاوہ آیت 30 میں حضرت سلیمان علیہ السلام کے خط کے حوالے سے بھی بسم اللہ آئی ہے۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "4. قرآنِ مجید کی کس سورت کے شروع میں بسم اللہ نہیں لکھی جاتی؟",
+        options: ["سورۃ الفاتحہ", "سورۃ التوبہ", "سورۃ المزمل", "سورۃ الحجرات"],
+        answer: 1,
+        explanation: "سورۃ التوبہ کے آغاز میں بسم اللہ نہیں لکھی جاتی۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "5. عشرۂ مبشرہ میں کتنے صحابہ کرام شامل ہیں؟",
+        options: ["5", "8", "10", "12"],
+        answer: 2,
+        explanation: "عشرۂ مبشرہ سے مراد وہ دس جلیل القدر صحابہ ہیں جنہیں دنیا ہی میں جنت کی بشارت دی گئی۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "6. زکوٰۃ کے مصارف کا ذکر قرآنِ مجید کی کس سورت میں ہے؟",
+        options: ["سورۃ التوبہ", "سورۃ النساء", "سورۃ المائدہ", "سورۃ النور"],
+        answer: 0,
+        explanation: "سورۃ التوبہ کی آیت 60 میں زکوٰۃ کے آٹھ مصارف بیان کیے گئے ہیں۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "7. نماز کے فرض ہونے کا واقعہ کس موقع پر پیش آیا؟",
+        options: ["ہجرتِ حبشہ", "معراج", "فتحِ مکہ", "بیعتِ عقبہ ثانیہ"],
+        answer: 1,
+        explanation: "پانچ وقت کی نمازیں واقعۂ معراج کے موقع پر فرض ہوئیں۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "8. اسلام میں سب سے پہلی وحی غارِ حرا میں کس سورت کی ابتدائی آیات پر مشتمل تھی؟",
+        options: ["سورۃ المدثر", "سورۃ العلق", "سورۃ الفاتحہ", "سورۃ القلم"],
+        answer: 1,
+        explanation: "غارِ حرا میں سب سے پہلے سورۃ العلق کی ابتدائی پانچ آیات نازل ہوئیں۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "9. ہجرتِ مدینہ کے بعد سب سے پہلی مسجد کون سی تعمیر ہوئی؟",
+        options: ["مسجدِ نبوی", "مسجدِ قبا", "مسجدِ قبلتین", "مسجدِ اقصیٰ"],
+        answer: 1,
+        explanation: "مدینہ منورہ پہنچنے سے قبل قبا کے مقام پر مسجدِ قبا کی بنیاد رکھی گئی۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "10. فتحِ مکہ کس ہجری میں ہوئی؟",
+        options: ["6 ہجری", "7 ہجری", "8 ہجری", "9 ہجری"],
+        answer: 2,
+        explanation: "فتحِ مکہ رمضان 8 ہجری میں پیش آئی۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "11. کس صحابی کو 'ذوالنورین' کا لقب ملا؟",
+        options: ["حضرت ابوبکر صدیقؓ", "حضرت عمر فاروقؓ", "حضرت عثمان غنیؓ", "حضرت علی المرتضیٰؓ"],
+        answer: 2,
+        explanation: "نبی کریم ﷺ کی دو صاحبزادیوں کے پے در پے نکاح میں آنے کے سبب حضرت عثمان غنیؓ کو ذوالنورین کہا جاتا ہے۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "12. حج کے ارکان میں 'وقوفِ عرفات' کس تاریخ کو ہوتا ہے؟",
+        options: ["8 ذوالحجہ", "9 ذوالحجہ", "10 ذوالحجہ", "12 ذوالحجہ"],
+        answer: 1,
+        explanation: "وقوفِ عرفات 9 ذوالحجہ کو ہوتا ہے اور حج کا سب سے اہم رکن ہے۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "13. قرآنِ مجید میں سب سے طویل سورت کون سی ہے؟",
+        options: ["سورۃ آلِ عمران", "سورۃ البقرۃ", "سورۃ النساء", "سورۃ الاعراف"],
+        answer: 1,
+        explanation: "سورۃ البقرۃ قرآنِ مجید کی سب سے لمبی سورت ہے۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "14. 'میثاقِ مدینہ' کس مقصد کے لیے کیا گیا؟",
+        options: [
+          "مدینہ کے مختلف قبائل کے درمیان امن، حقوق اور ذمہ داریوں کے تعین کے لیے",
+          "صرف تجارتی قافلوں کی حفاظت کے لیے",
+          "مکہ سے آنے والے مہاجرین کی رہائش کے لیے",
+          "حج کے انتظامات کے لیے"
+        ],
+        answer: 0,
+        explanation: "میثاقِ مدینہ نے مختلف گروہوں کے درمیان باہمی تعاون، تحفظ اور معاشرتی نظم کی بنیاد رکھی۔"
+      },
+      {
+        subject: "Islamic Studies",
+        question: "15. غزوۂ خندق میں خندق کھودنے کا مشورہ کس صحابی نے دیا؟",
+        options: ["حضرت سلمان فارسیؓ", "حضرت زبیر بن العوامؓ", "حضرت طلحہؓ", "حضرت بلالؓ"],
+        answer: 0,
+        explanation: "غزوۂ خندق (5 ہجری) میں دفاعی تدبیر کے طور پر خندق کھودنے کا مشورہ حضرت سلمان فارسیؓ نے دیا۔"
+      },
+
+      // ================= SOCIAL STUDIES (15 Hard Questions) =================
+      {
+        subject: "Social Studies",
+        question: "1. What causes day and night on Earth?",
+        options: [
+          "Revolution of Earth around the Sun",
+          "Rotation of Earth on its tilted axis",
+          "Gravitational pull of the Moon",
+          "Tilt of the Sun's axis"
+        ],
+        answer: 1,
+        explanation: "Earth completes one rotation on its axis roughly every 24 hours, alternating day and night."
+      },
+      {
+        subject: "Social Studies",
+        question: "2. Which imaginary line is located at 0° latitude?",
+        options: ["Prime Meridian", "Equator", "Tropic of Cancer", "International Date Line"],
+        answer: 1,
+        explanation: "The Equator is at 0° latitude and divides Earth into Northern and Southern Hemispheres."
+      },
+      {
+        subject: "Social Studies",
+        question: "3. Which imaginary line serves as 0° longitude (Prime Meridian) by international convention?",
+        options: ["Greenwich meridian", "Arctic Circle", "Tropic of Capricorn", "Equator"],
+        answer: 0,
+        explanation: "The Prime Meridian (0° longitude) passes through Greenwich, London."
+      },
+      {
+        subject: "Social Studies",
+        question: "4. Separation of powers in a democratic government typically divides authority among:",
+        options: [
+          "Army, police, and courts",
+          "Legislature, executive, and judiciary",
+          "Central bank, treasury, and parliament",
+          "Mayor, governor, and senate"
+        ],
+        answer: 1,
+        explanation: "Law-making (legislature), law-enforcing (executive), and law-interpreting (judiciary) branches balance power."
+      },
+      {
+        subject: "Social Studies",
+        question: "5. In economics, 'opportunity cost' refers to:",
+        options: [
+          "Total money spent on raw materials",
+          "Value of the next best alternative forgone when making a choice",
+          "Fixed rent paid by a business",
+          "Tax imposed on imports"
+        ],
+        answer: 1,
+        explanation: "Because resources are scarce, choosing one option means giving up the best alternative benefit."
+      },
+      {
+        subject: "Social Studies",
+        question: "6. Which mountain range separates Europe and Asia in part?",
+        options: ["Andes", "Ural Mountains", "Rockies", "Atlas Mountains"],
+        answer: 1,
+        explanation: "The Ural Mountains run north-south through western Russia and form a traditional boundary between Europe and Asia."
+      },
+      {
+        subject: "Social Studies",
+        question: "7. What does 'GDP' (Gross Domestic Product) primarily measure?",
+        options: [
+          "Total value of final goods and services produced within a country in a period",
+          "Total gold reserves held by citizens",
+          "Average literacy rate of a nation",
+          "Total land area under cultivation"
+        ],
+        answer: 0,
+        explanation: "GDP tracks the monetary value of final goods and services produced inside a country over a given time."
+      },
+      {
+        subject: "Social Studies",
+        question: "8. Monsoons in South Asia are mainly driven by:",
+        options: [
+          "Differential heating between land and ocean and seasonal wind shifts",
+          "Tidal waves from the Arctic",
+          "Volcanic ash in the stratosphere",
+          "Rotation of the Moon"
+        ],
+        answer: 0,
+        explanation: "Seasonal temperature differences between the landmass and ocean reverse prevailing wind patterns and bring seasonal rains."
+      },
+      {
+        subject: "Social Studies",
+        question: "9. Which branch of government is responsible for interpreting laws and checking constitutionality?",
+        options: ["Executive", "Judiciary", "Legislature", "Civil service"],
+        answer: 1,
+        explanation: "Courts/judiciary interpret laws and resolve legal disputes."
+      },
+      {
+        subject: "Social Studies",
+        question: "10. A constitutional republic is characterized by:",
+        options: [
+          "Hereditary absolute monarchy",
+          "Rule governed by a constitution with elected representatives",
+          "Complete absence of written laws",
+          "Single-person lifetime rule without elections"
+        ],
+        answer: 1,
+        explanation: "In a constitutional republic, supreme power rests with citizens/representatives under a binding constitution."
+      },
+      {
+        subject: "Social Studies",
+        question: "11. Which strait connects the Persian Gulf with the Gulf of Oman?",
+        options: ["Strait of Gibraltar", "Strait of Hormuz", "Bering Strait", "Strait of Malacca"],
+        answer: 1,
+        explanation: "The Strait of Hormuz lies between Iran and Oman/UAE and links the Persian Gulf to the Gulf of Oman."
+      },
+      {
+        subject: "Social Studies",
+        question: "12. 'Inflation' generally means:",
+        options: [
+          "A sustained increase in the general price level of goods and services",
+          "A sharp fall in population growth",
+          "An increase in central bank interest rates only",
+          "A rise in exports above imports"
+        ],
+        answer: 0,
+        explanation: "Inflation reduces purchasing power as general prices rise over time."
+      },
+      {
+        subject: "Social Studies",
+        question: "13. Which continent has the largest number of sovereign countries?",
+        options: ["South America", "Africa", "Australia/Oceania", "Europe"],
+        answer: 1,
+        explanation: "Africa has 54 internationally recognized sovereign states—more than any other continent."
+      },
+      {
+        subject: "Social Studies",
+        question: "14. Civic duties of a citizen typically include:",
+        options: [
+          "Obeying laws, paying taxes, and participating responsibly in public life",
+          "Ignoring public regulations",
+          "Avoiding jury/civic obligations when convenient",
+          "Restricting access to public libraries"
+        ],
+        answer: 0,
+        explanation: "Lawfulness, civic participation, and respecting others' rights are core civic responsibilities."
+      },
+      {
+        subject: "Social Studies",
+        question: "15. Which river basin is historically associated with the ancient Indus Valley Civilization?",
+        options: ["Nile River", "Indus River", "Tigris River", "Amazon River"],
+        answer: 1,
+        explanation: "The Indus Valley Civilization flourished across the Indus River basin and adjoining regions."
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentSubject = "All";
+    let currentIndex = 0;
+    let score = 0;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const subjectLabel = document.getElementById("subject-label");
+    const questionCounter = document.getElementById("question-counter");
+    const scoreDisplay = document.getElementById("score-display");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const explanationBox = document.getElementById("explanation-box");
+    const nextBtn = document.getElementById("next-btn");
+
+    function startQuiz(subject) {
+      currentSubject = subject;
+      activeQuestions = subject === "All"
+        ? [...questions]
+        : questions.filter(q => q.subject === subject);
+
+      currentIndex = 0;
+      score = 0;
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      showQuestion();
+    }
+
+    function replayCurrentSubject() {
+      startQuiz(currentSubject);
+    }
+
+    function goHome() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    }
+
+    function showQuestion() {
+      const current = activeQuestions[currentIndex];
+      subjectLabel.textContent = current.subject;
+      questionCounter.textContent = `سوال ${currentIndex + 1} / ${activeQuestions.length}`;
+      scoreDisplay.textContent = `سکور: ${score}`;
+      questionText.textContent = current.question;
+
+      optionsList.innerHTML = "";
+      explanationBox.style.display = "none";
+      explanationBox.textContent = "";
+      nextBtn.classList.add("hidden");
+
+      current.options.forEach((optionText, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = optionText;
+        btn.onclick = () => selectOption(index, btn);
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIndex, selectedBtn) {
+      const current = activeQuestions[currentIndex];
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === current.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === current.answer) {
+        score++;
+        scoreDisplay.textContent = `سکور: ${score}`;
+      } else {
+        selectedBtn.classList.add("wrong");
+      }
+
+      explanationBox.textContent = "💡 وضاحت: " + current.explanation;
+      explanationBox.style.display = "block";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < activeQuestions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = activeQuestions.length;
+      document.getElementById("final-score").textContent = `${score} / ${total}`;
+
+      const message = document.getElementById("result-message");
+      const ratio = score / total;
+      if (ratio >= 0.8) {
+        message.textContent = "شاندار کارکردگی! آپ نے مشکل سوالات بہت اچھی طرح حل کیے۔";
+      } else if (ratio >= 0.5) {
+        message.textContent = "بہت اچھا! دوبارہ کھیل کر اپنا سکور مزید بہتر بنائیں۔";
+      } else {
+        message.textContent = "چیلنجنگ سوالات تھے! وضاحت پڑھیں اور دوبارہ پریکٹس کریں۔";
+      }
+    }
+  </script>
+
+</body>
+</html>
